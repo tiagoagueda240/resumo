@@ -1,0 +1,47 @@
+<div class="bar-container" [class.card-mode]="isCard">
+
+    <header class="header">
+        @if (isLoading) {
+        <div class="skeleton sk-title"></div>
+        } @else {
+        <h3 class="title">
+            <span class="total-number">{{ calculatedTotal }}</span>
+            <span class="title-text">{{ title }}</span>
+        </h3>
+        }
+    </header>
+
+    @if (isLoading) {
+    <div class="skeleton sk-bar"></div>
+    } @else {
+    <div class="progress-track" role="progressbar" [attr.aria-valuenow]="calculatedTotal" [attr.aria-label]="title">
+
+        @if (processedSegments.length > 0) {
+        @for (seg of processedSegments; track trackByIndex($index)) {
+        <div class="progress-segment" [style.width.%]="seg.widthPercent" [style.background-color]="seg.color"
+            [matTooltip]="seg.value + ' - ' + seg.label" matTooltipClass="custom-tooltip">
+        </div>
+        }
+        } @else {
+        <div class="progress-segment empty"></div>
+        }
+    </div>
+    }
+
+    <div class="legend-container">
+        @if (isLoading) {
+        <div class="skeleton sk-legend"></div>
+        <div class="skeleton sk-legend"></div>
+        } @else {
+        @for (item of data; track trackByIndex($index)) {
+        <div class="legend-item">
+            <span class="legend-color" [style.background-color]="item.color" aria-hidden="true"></span>
+            <span class="legend-text">
+                <strong>{{ item.value }}</strong> {{ item.label }}
+            </span>
+        </div>
+        }
+        }
+    </div>
+
+</div>

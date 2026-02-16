@@ -1,0 +1,106 @@
+<header>
+  <a href="#" class="back-link">
+    <mat-icon>west</mat-icon>
+    Sair da minha área
+  </a>
+
+  <h1 class="main-title">Resumo do dia</h1>
+  <span class="current-date">{{today}}</span>
+</header>
+
+<section class="dashboard">
+  <div class="dashboard-stack">
+
+    <app-daily-summary [userName]="userName" [metrics]="resumoMetrics" [isLoading]="isLoading()">
+    </app-daily-summary>
+
+    <app-content-panel icon="people_outline" title="Interações presenciais" actionLabel="Histórico de interações"
+      [isLoading]="isLoading()" [hasError]="hasApiError()" (retryClick)="handleRetry()"
+      (actionClick)="handleAction('interacoes')">
+
+      @if (isLoading()) {
+      <div class="panel-skeleton-content">
+        <div class="skeleton sk-line-long"></div>
+        <div class="skeleton sk-line-short"></div>
+        <div class="custom-separator"></div>
+        <div class="skeleton sk-line-long"></div>
+        <div class="skeleton sk-line-short"></div>
+      </div>
+      } @else {
+      <div class="info-header">
+        <strong>Presencial</strong>
+        <mat-icon>info_outline</mat-icon>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <small>Tempo total</small>
+          <span class="value">3h</span>
+        </div>
+        <div class="stat-item">
+          <small>Tempo médio</small>
+          <span class="value">45min</span>
+        </div>
+      </div>
+
+      <div class="custom-separator"></div>
+
+      <div class="charts-row">
+        <app-donut-chart title="Comercial" [hasBackground]="true" [data]="chartComercial"></app-donut-chart>
+        <app-donut-chart title="Transacional" [hasBackground]="true" [data]="chartTransacional"></app-donut-chart>
+      </div>
+      }
+    </app-content-panel>
+
+
+    <app-content-panel icon="lightbulb_outline" title="Oportunidades" subtitle="(Atendimento presencial)"
+      actionLabel="Ver todas as oportunidades" [isLoading]="isLoading()" (actionClick)="handleAction('oportunidades')">
+
+      @if (isLoading()) {
+      <div class="panel-skeleton-content">
+        <div class="skeleton sk-line-long"></div>
+        <div class="skeleton sk-box"></div>
+      </div>
+      } @else {
+      <div class="highlight-text">
+        16 <span>oportunidades executadas</span>
+      </div>
+      <div class="custom-separator"></div>
+      <app-donut-chart [hasBackground]="false" [data]="dadosOportunidades" [chartHeight]="150"></app-donut-chart>
+      }
+    </app-content-panel>
+
+
+    <app-content-panel icon="mail_outline" title="Pedidos" actionLabel="Ver todos os pedidos" [isLoading]="isLoading()"
+      (actionClick)="handleAction('pedidos')">
+
+      @if (isLoading()) {
+      <div class="panel-skeleton-content">
+        <div class="skeleton sk-box"></div>
+        <div class="skeleton sk-box"></div>
+      </div>
+      } @else {
+      <div class="pedidos-grid">
+        <app-stacked-bar [isCard]="true" title="Pedidos fechados" [data]="pedidosData"></app-stacked-bar>
+
+        <div class="pedidos-column-right">
+          <div class="simple-stat-card">
+            <h3>5 <span>Pedidos criados</span></h3>
+          </div>
+          <div class="simple-stat-card">
+            <h3>3 <span>Pedidos em curso</span></h3>
+          </div>
+        </div>
+      </div>
+      }
+    </app-content-panel>
+
+  </div>
+
+  <div class="dashboard-alert">
+    <app-alerts-panel [isLoading]="isLoading()" [alerts]="meusAlertas"></app-alerts-panel>
+  </div>
+
+</section>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,33 @@
+<aside class="alerts-card" [class.is-loading]="isLoading">
+
+    <header class="alerts-header">
+        <div class="header-main">
+            <mat-icon class="alert-icon">report_problem</mat-icon>
+            <h2 class="alert-title">Alertas</h2>
+        </div>
+        <span class="alert-date">{{ today }}</span>
+    </header>
+
+    <div class="alerts-list">
+        @if (isLoading) {
+        @for (i of [1,2]; track i) {
+        <div class="skeleton sk-alert-item"></div>
+        }
+        } @else {
+        @for (alert of alerts; track trackById($index, alert); let last = $last) {
+        <div class="alert-item">
+            <span class="alert-label">{{ alert.label }}</span>
+
+            <span class="alert-badge" [attr.data-priority]="alert.priority">
+                {{ alert.count }}
+            </span>
+        </div>
+
+        @if (!last) {
+        <div class="alert-separator"></div>
+        }
+        }
+        }
+    </div>
+
+</aside>

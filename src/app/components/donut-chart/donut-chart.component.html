@@ -1,0 +1,41 @@
+<div class="chart-card" [class.transparent-mode]="!hasBackground">
+
+    @if (title) {
+    <h3 class="chart-title">{{ title }}</h3>
+    }
+
+    <div class="chart-content">
+
+        <div class="donut-wrapper" role="img" [style.width]="finalSize" [style.height]="finalSize"
+            [attr.aria-label]="'Gráfico de distribuição: ' + title + '. Total: ' + totalValue">
+
+            <svg [attr.viewBox]="viewBox" class="donut" aria-hidden="true">
+                <circle class="donut-ring-bg" cx="21" cy="21" [attr.r]="radius" fill="transparent" stroke-width="5">
+                </circle>
+
+                @for (segment of segments; track trackByIndex($index)) {
+                <circle class="donut-segment" cx="21" cy="21" [attr.r]="radius" fill="transparent" stroke-width="5"
+                    [attr.stroke]="segment.color" [attr.stroke-dasharray]="segment.strokeDasharray"
+                    [attr.stroke-dashoffset]="segment.strokeDashoffset">
+                </circle>
+                }
+
+                <text x="21" y="21" class="chart-number" dy="0.35em" text-anchor="middle">
+                    {{ totalValue }}
+                </text>
+            </svg>
+        </div>
+
+        <div class="chart-legend" [class.grid-layout]="isGridLayout">
+            @for (item of data; track trackByIndex($index)) {
+            <div class="legend-item">
+                <span class="legend-color" [style.background-color]="item.color" aria-hidden="true"></span>
+                <span class="legend-text">
+                    <strong>{{ item.value }}</strong> {{ item.label }}
+                </span>
+            </div>
+            }
+        </div>
+
+    </div>
+</div>

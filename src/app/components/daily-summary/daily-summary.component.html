@@ -1,0 +1,49 @@
+<section class="summary-card" [attr.aria-busy]="isLoading">
+
+    <header class="header">
+        @if (isLoading) {
+        <div class="skeleton sk-title"></div>
+        } @else {
+        @if (userName) {
+        <h2>Olá, {{ userName }}</h2>
+        }
+        }
+    </header>
+
+    <div class="metrics-container">
+
+        @if (isLoading) {
+        @for (item of [1,2,3,4]; track item) {
+        <div class="metric-item">
+            <div class="skeleton sk-label"></div>
+            <div class="skeleton sk-value"></div>
+        </div>
+        }
+        }
+
+        @else {
+        @for (item of metrics; track item.label) {
+        <div class="metric-item">
+
+            <div class="label-container">
+                <span class="main-label">{{ item.label }}</span>
+                @if (item.subLabel) {
+                <span class="sub-label">{{ item.subLabel }}</span>
+                }
+            </div>
+
+            <div class="value-container">
+                <span class="value">{{ item.value }}</span>
+
+                @if (item.infoText || item.source) {
+                <mat-icon class="info-icon" [matTooltip]="getTooltipText(item)" matTooltipClass="custom-tooltip"
+                    fontIcon="info_outline">
+                </mat-icon>
+                }
+            </div>
+
+        </div>
+        }
+        }
+    </div>
+</section>

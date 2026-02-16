@@ -1,0 +1,135 @@
+$bg-white: #ffffff;
+$text-dark: #1a1a1a;
+$text-grey: #666666;
+$skeleton-grey: #e0e0e0;
+$border-color: #d9d9d9;
+
+:host {
+  display: block;
+}
+
+.summary-card {
+  background-color: $bg-white;
+  padding: 24px 32px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid #f0f0f0;
+}
+
+.header {
+  margin-bottom: 24px;
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0;
+  }
+}
+
+.metrics-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  row-gap: 32px;
+}
+
+.metric-item {
+  flex: 0 0 33.3333%;
+  max-width: 33.3333%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0 24px;
+  border-right: 1px dotted $border-color;
+
+  &:nth-child(3n + 1) { padding-left: 0; }
+  &:nth-child(3n) { border-right: none; }
+  &:last-child { border-right: none; }
+} // <-- AQUI: Chaveta fechada corretamente!
+
+.label-container {
+  min-height: 40px;
+  margin-bottom: 8px;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column; 
+  justify-content: flex-start;
+}
+
+.main-label {
+  font-size: 13px;
+  line-height: 1.4;
+  color: $text-grey;
+}
+
+.sub-label {
+  font-size: 11px;
+  color: #8c8c8c;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.value-container {
+  display: flex;
+  align-items: center;
+}
+
+.value {
+  font-size: 28px;
+  font-weight: 700;
+  color: $text-dark;
+  line-height: 1;
+  margin-right: 6px;
+}
+
+.info-icon {
+  font-size: 18px; 
+  height: 18px;
+  width: 18px;
+  color: #b0b0b0;
+  cursor: help;
+  
+  &:hover { color: $text-dark; }
+}
+
+// --- SKELETON LOADER ---
+.skeleton {
+  background: $skeleton-grey;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 8px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255, 0.5), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+.sk-title { height: 20px; width: 120px; margin-bottom: 24px; }
+.sk-label { height: 12px; width: 60%; }
+.sk-value { height: 28px; width: 40%; }
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (max-width: 768px) {
+  .metrics-container {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .metric-item {
+    flex: 0 0 100%;
+    max-width: 100%;
+    border-right: none;
+    padding: 0 !important;
+    border-bottom: 1px dotted $border-color;
+    padding-bottom: 24px !important;
+  }
+}
